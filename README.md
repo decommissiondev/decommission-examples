@@ -31,6 +31,8 @@ Tests use synthetic data and mocked HTTP. They do not contact a CRM, deploy a Wo
 | [Signed replay report](examples/webhook-routing/replay-report.json) | Agreement with the restricted reference interpreter on these fixtures |
 | [Example guide](examples/webhook-routing/README.md) | Behaviour, tests and provenance limits |
 | [Deployment guide](examples/webhook-routing/DEPLOYMENT.md) | Optional deployment to your own account |
+| [Readiness checker](examples/webhook-routing/dc-readiness.cjs) | Local configuration checks without reading secrets or contacting services |
+| [Handover guide](examples/webhook-routing/HANDOVER.md) | Agency template, operating responsibilities, cutover and rollback |
 
 The HTTP address uses api.example.com, a placeholder. This is a runnable **mocked example**, not a live CRM integration. Review destinations, secrets and real API behaviour before deploying an adapted scenario.
 
@@ -43,9 +45,17 @@ The HTTP address uses api.example.com, a placeholder. This is a runnable **mocke
 
 Custom source delivery costs **$199 for one scenario** or **$499 for six scenarios submitted over time**. Only a successful delivery uses a bundle place. Repeat downloads and executions do not use places. There is no DECOMMISSION runtime subscription or execution charge; your hosting, third-party APIs and maintenance may cost money.
 
-Studio currently requires a customer-supplied 3:1 first-year net-benefit check against the $199 per-scenario reference price before compilation, including bundle scenarios. This is not a savings guarantee.
+The cost comparison is optional. Its 3:1 reference is guidance, not a compilation or purchase requirement. You can convert for ownership, control or maintainability regardless of estimated savings. Compatibility, consent, server replay verification and payment protections still apply.
 
-## What this proves—and its limits
+## From assessment to handover
+
+Studio lets you download a compatibility report with recognized modules, known blockers, required secret names and next steps. It excludes the raw blueprint and secret values. Fixing a blocker may reveal additional unsupported behavior.
+
+Delivered scenarios can have agency, client and project labels and an exported handover. Labels stay in the current browser, separately for each signed-in account; they do not sync across devices or create shared team access. Export before clearing browser data.
+
+Newly generated packages include the readiness checker and handover guide shown here. Existing purchased ZIPs remain unchanged. Read the [migration readiness guide](docs/migration-readiness.md) for a practical review sequence.
+
+## What this proves and its limits
 
 The compiler is deterministic and does not use AI to generate code. The example demonstrates a defined supported subset and reproducible local behaviour. Replay uses simulated external services; it does **not** establish Make production equivalence, latency improvements or guaranteed savings. Source output and tests are inspectable; unsupported semantics are rejected.
 

@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawnSync} from 'node:child_process';
+const READINESS_CHECK=readFileSync('dc-readiness.cjs','utf8');
+test('customer readiness fails closed and never prints account IDs or secret contents',t=>{
+ const root=mkdtempSync(join(tmpdir(),'dc-readiness-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
+ writeFileSync(join(root,'dc-readiness.cjs'),READINESS_CHECK);
+ const run=(account:string)=>spawnSync(process.execPath,[join(root,'dc-readiness.cjs')],{encoding:'utf8',env:{...process.env,CLOUDFLARE_ACCOUNT_ID:account}});
+ let r=run('');assert.equal(r.status,1);assert.equal(JSON.parse(r.stdout).passed,false);
+ mkdirSync(join(root,'tests'));mkdirSync(join(root,'node_modules/wrangler'),{recursive:true});
+ for(const file of ['worker.ts','.env.example','tests/worker.test.ts','node_modules/wrangler/package.json'])writeFileSync(join(root,file),'');
+ writeFileSync(join(root,'.env'),'API_TOKEN=DO_NOT_PRINT_PRIVATE_VALUE');
+ writeFileSync(join(root,'wrangler.toml'),'account_id = "'+ 'a'.repeat(32)+'"');
+ r=run('a'.repeat(32));assert.equal(r.status,0);assert.equal(JSON.parse(r.stdout).passed,true);
+ assert.doesNotMatch(r.stdout,/DO_NOT_PRINT_PRIVATE_VALUE|a{32}/);
+ r=run('b'.repeat(32));assert.equal(r.status,1);assert.equal(JSON.parse(r.stdout).checks.find((c:any)=>c.name==='Account settings consistent').ok,false);
+});

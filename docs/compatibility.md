@@ -1,6 +1,6 @@
 # Compatibility: explicit supported subset
 
-Checked against the current DECOMMISSION parser on 6 November 2026. Recognition of a module name alone is not a guarantee: its parameters, mappings and complete scenario must pass assessment.
+Checked against the current DECOMMISSION parser on 11 November 2026. Recognition of a module name alone is not a guarantee: its parameters, mappings and complete scenario must pass assessment.
 
 | Module | Version | Scope |
 | --- | --- | --- |
@@ -32,3 +32,7 @@ A signed replay report compares the generated Worker with an independent restric
 ## Correction to the original examples
 
 The initial four examples used unsupported blueprint structures and contained unverified speed and parity claims. They have been replaced with an actual compiler-generated example. Scheduled sync, parallel fanout and arbitrary error-router conversion must not be inferred from the earlier files. Git history preserves the correction.
+
+## Assessment report and purchase eligibility
+
+Download the assessment report in Studio to retain known blockers and required secret names. It is not an exhaustive analysis of every possible issue or a production certification. Unsupported behavior remains rejected. The optional cost calculator does not change technical compatibility or require a minimum savings ratio.

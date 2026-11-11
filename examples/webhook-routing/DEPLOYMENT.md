@@ -2,6 +2,10 @@
 
 Generated from a strict Make blueprint subset. No runtime calls to DECOMMISSION.
 
+## Before deployment
+
+Run `npm ci` and `npm test` for the mocked example. Then run `node dc-readiness.cjs` for local configuration checks. A missing customer account on a fresh clone is expected. Follow [HANDOVER.md](HANDOVER.md) for test environment setup, cutover and rollback planning. Do not deploy this placeholder API integration as a working client system.
+
 ## Deployment
 
 1. Inspect generated code, tests, wrangler.toml and .env.example. Set your own account_id in wrangler.toml (or CLOUDFLARE_ACCOUNT_ID) and authenticate with Wrangler.
