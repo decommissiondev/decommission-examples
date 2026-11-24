@@ -1,0 +1,148 @@
+{
+  "runtime": "n8n 2.48.8 vs Cloudflare workerd",
+  "network": "Actual public npm/httpbin requests; fictional inputs",
+  "scope": "17 test cases in a two-node contract, not 17 client workflows or a coverage percentage",
+  "redaction": "Raw responses, IP addresses, local paths, project membership and identifiers omitted",
+  "cases": [
+    {
+      "case": "customer-lookup",
+      "recordedAt": "2026-11-24T06:13:48.171Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "lead-intake",
+      "recordedAt": "2026-11-24T06:13:48.171Z",
+      "passed": true,
+      "comparison": "Forwarded JSON, method, URL and status. Provider reflection of runtime IP/default headers is recorded, not asserted equivalent.",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "failure-propagation",
+      "recordedAt": "2026-11-24T06:13:48.171Z",
+      "passed": true,
+      "comparison": "HTTP error status; error bodies deliberately differ",
+      "nativeStatus": 500,
+      "generatedStatus": 500
+    },
+    {
+      "case": "npm-release",
+      "recordedAt": "2026-11-24T06:13:48.171Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "lead-intake",
+      "recordedAt": "2026-11-24T06:13:52.412Z",
+      "passed": true,
+      "comparison": "forwarded JSON, method, URL and status"
+    },
+    {
+      "case": "npm-release",
+      "recordedAt": "2026-11-24T06:13:52.412Z",
+      "passed": true,
+      "comparison": "complete JSON response and status"
+    },
+    {
+      "case": "array",
+      "recordedAt": "2026-11-24T06:13:48.106Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "empty-array",
+      "recordedAt": "2026-11-24T06:13:48.106Z",
+      "passed": true,
+      "comparison": "HTTP error status; error bodies deliberately differ",
+      "nativeStatus": 500,
+      "generatedStatus": 500
+    },
+    {
+      "case": "null",
+      "recordedAt": "2026-11-24T06:13:48.106Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "boolean",
+      "recordedAt": "2026-11-24T06:13:48.106Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "string",
+      "recordedAt": "2026-11-24T06:13:48.106Z",
+      "passed": true,
+      "comparison": "HTTP error status; error bodies deliberately differ",
+      "nativeStatus": 500,
+      "generatedStatus": 500
+    },
+    {
+      "case": "no-content",
+      "recordedAt": "2026-11-24T06:13:48.106Z",
+      "passed": true,
+      "comparison": "HTTP error status; error bodies deliberately differ",
+      "nativeStatus": 500,
+      "generatedStatus": 500
+    },
+    {
+      "case": "false",
+      "recordedAt": "2026-11-24T07:16:31.437Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "zero",
+      "recordedAt": "2026-11-24T07:16:31.437Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "null-array",
+      "recordedAt": "2026-11-24T07:16:31.437Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "string-json",
+      "recordedAt": "2026-11-24T07:16:31.437Z",
+      "passed": true,
+      "comparison": "JSON response and status",
+      "nativeStatus": 200,
+      "generatedStatus": 200
+    },
+    {
+      "case": "empty-string",
+      "recordedAt": "2026-11-24T07:16:31.437Z",
+      "passed": true,
+      "comparison": "HTTP error status; error bodies deliberately differ",
+      "nativeStatus": 500,
+      "generatedStatus": 500
+    }
+  ],
+  "files": {
+    "lead-intake-current/workflow.json": "bdc4a0163a0fa868e32848020abbee616c6c2f215cfde4ae86125e3fce479f3a",
+    "lead-intake-current/worker.ts": "a928ee44825cd3c3ed4a28a7f6471dae8cbf86f963873e54804049688059674c",
+    "npm-release-current/workflow.json": "746a5fb769d8a8bdc6ad8159344d516118c12ff1d29b6a952ba4be2d7469b615",
+    "npm-release-current/worker.ts": "fd1fc15296f7ff40c142b5df1cee5681ef9f4d3b244fdc2f94ace07dfdef01fd",
+    "failure-propagation/workflow.json": "8b0c3a12f33f80d24c95441244d2402e0336b2fee28fe39d79fe20047f99acc3",
+    "failure-propagation/worker.ts": "b9836032e7e4d9590cdfbc44b7d97bda6449535fcb9c0432fe6fb7365dc648a8"
+  }
+}

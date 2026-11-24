@@ -1,0 +1,9 @@
+{
+  "company": "Fictional Acceptance Company",
+  "name": "Acceptance Test",
+  "priority": 3,
+  "consent": true,
+  "nested": {
+    "region": "EU"
+  }
+}

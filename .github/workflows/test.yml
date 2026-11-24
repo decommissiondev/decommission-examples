@@ -16,3 +16,7 @@ jobs:
         working-directory: examples/webhook-routing
       - run: npm test
         working-directory: examples/webhook-routing
+      - name: Type-check n8n generated examples
+        run: examples/webhook-routing/node_modules/.bin/tsc -p examples/n8n-live/tsconfig.json
+      - name: Validate n8n comparison script
+        run: node --check examples/n8n-live/compare-live.mjs

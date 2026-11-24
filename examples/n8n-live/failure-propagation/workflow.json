@@ -1,0 +1,67 @@
+{
+  "name": "DECOMMISSION acceptance: failure-propagation",
+  "nodes": [
+    {
+      "id": "5b858350-a19e-4efd-91f7-50e373385c46",
+      "name": "Receive request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "7590ae14-36dd-425a-bcfe-5b8741a7d38c",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dc-failure-propagation",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "22b72057-331a-44ca-bdad-638146d2b2bf",
+      "name": "Call service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://httpbin.org/status/503",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 30000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive request": {
+      "main": [
+        [
+          {
+            "node": "Call service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

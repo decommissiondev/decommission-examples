@@ -36,6 +36,10 @@ Tests use synthetic data and mocked HTTP. They do not contact a CRM, deploy a Wo
 
 The HTTP address uses api.example.com, a placeholder. This is a runnable **mocked example**, not a live CRM integration. Review destinations, secrets and real API behaviour before deploying an adapted scenario.
 
+## n8n execution examples
+
+Inspect [three real n8n workflows and their generated Cloudflare Workers](examples/n8n-live): JSON lead handover, a public package lookup and upstream failure handling. They were executed in n8n 2.48.8 and Cloudflare workerd against live public HTTP services. The guide includes a rerunnable comparison and the precise supported scope. **n8n is an engineering preview, not yet offered in Studio.**
+
 ## Try your own scenario
 
 1. Read the [compatibility guide](docs/compatibility.md).

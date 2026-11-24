@@ -6,3 +6,7 @@ dist/
 !.env.example
 *.pem
 !**/issuer-public-key.pem
+
+# Local example secrets and generated Wrangler state
+.dev.vars
+.wrangler/
