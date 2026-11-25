@@ -1,6 +1,6 @@
 # DECOMMISSION examples
 
-**Turn supported Make scenarios into software you own.**
+**Turn supported Make and n8n workflows into software you own.**
 
 Inspect a real generated TypeScript Cloudflare Worker, run its tests locally, then check your own blueprint in [DECOMMISSION Studio](https://studio.decommission.dev/?utm_source=github&utm_medium=repository&utm_campaign=examples#assessment).
 
@@ -38,12 +38,12 @@ The HTTP address uses api.example.com, a placeholder. This is a runnable **mocke
 
 ## n8n execution examples
 
-Inspect [three real n8n workflows and their generated Cloudflare Workers](examples/n8n-live): JSON lead handover, a public package lookup and upstream failure handling. They were executed in n8n 2.48.8 and Cloudflare workerd against live public HTTP services. The guide includes a rerunnable comparison and the precise supported scope. **n8n is an engineering preview, not yet offered in Studio.**
+Inspect [three real n8n workflows and their generated Cloudflare Workers](examples/n8n-live): JSON lead handover, a public package lookup and upstream failure handling. They were executed in n8n 2.48.8 and Cloudflare workerd against live public HTTP services. The guide includes a rerunnable comparison and the precise supported scope. **This supported n8n subset is now live in [Studio](https://studio.decommission.dev/#assessment).** Start with the lead intake example or select “Try an n8n sample” in Studio.
 
 ## Try your own scenario
 
 1. Read the [compatibility guide](docs/compatibility.md).
-2. Remove credentials and personal or confidential data from your Make blueprint.
+2. Remove credentials and personal or confidential data from your Make blueprint or n8n workflow export.
 3. Open [Studio](https://studio.decommission.dev/?utm_source=github&utm_medium=repository&utm_campaign=examples#assessment), consent to private assessment and upload the blueprint. Compatibility assessment is free.
 4. For supported scenarios, supply representative replay fixtures and review the results before purchase and independent live testing.
 
@@ -61,7 +61,7 @@ Newly generated packages include the readiness checker and handover guide shown 
 
 ## What this proves and its limits
 
-The compiler is deterministic and does not use AI to generate code. The example demonstrates a defined supported subset and reproducible local behaviour. Replay uses simulated external services; it does **not** establish Make production equivalence, latency improvements or guaranteed savings. Source output and tests are inspectable; unsupported semantics are rejected.
+The compiler is deterministic and does not use AI to generate code. The example demonstrates a defined supported subset and reproducible local behaviour. Replay uses simulated external services; it does **not** establish Make or n8n production equivalence, latency improvements or guaranteed savings. Source output and tests are inspectable; unsupported semantics are rejected.
 
 This repository contains public example output and documentation. The commercial compiler and hosted Studio source are private. The MIT licence applies to this repository, not to the private compiler or your Studio purchase terms.
 
@@ -71,4 +71,4 @@ Use [Issues](https://github.com/decommissiondev/decommission-examples/issues) fo
 
 [Website](https://decommission.dev/?utm_source=github&utm_medium=repository&utm_campaign=examples) · [Studio](https://studio.decommission.dev/?utm_source=github&utm_medium=repository&utm_campaign=examples#assessment) · [Compatibility](docs/compatibility.md)
 
-Independent software; not affiliated with or endorsed by Make or Cloudflare.
+Independent software; not affiliated with or endorsed by Make, n8n or Cloudflare.

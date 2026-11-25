@@ -2,7 +2,7 @@
 
 These examples were imported, published and executed in n8n 2.48.8, then exported and compiled into TypeScript. The generated code also ran in Cloudflare workerd and contacted the same live public HTTP services.
 
-**Engineering preview: n8n compilation is not yet available for purchase in Studio.** These are real executable workflows with fictional inputs, not client production case studies.
+**Supported n8n compilation is live in [DECOMMISSION Studio](https://studio.decommission.dev/#assessment), verified on 25 November 2026.** These are real executable workflows with fictional inputs, not client production case studies.
 
 | Example | What it does | What was compared |
 | --- | --- | --- |
@@ -11,6 +11,17 @@ These examples were imported, published and executed in n8n 2.48.8, then exporte
 | [Upstream failure](failure-propagation/workflow.json) | Calls an endpoint returning HTTP 503 | Both workflows return 500; generated error is redacted |
 
 Each directory contains the actual generated `worker.ts`, exported `workflow.json`, deployment configuration and fictional test input. Sharing metadata and local workflow identifiers were removed from the exports. No compiler implementation, private keys or client data are included.
+
+## Try an example in Studio
+
+1. Clone this repository or download it using GitHub’s Code menu.
+2. Open [Studio](https://studio.decommission.dev/#assessment) and upload `lead-intake-current/workflow.json`. Alternatively, select “Try an n8n sample” to load the built-in workflow and its matching replay fixtures.
+3. Review the compatibility result. The assessment is free.
+4. For replay verification, use fixtures matching the workflow and inspect the signed result. The `input.json` files here are request bodies for the live comparison below, not complete Studio replay fixtures.
+
+Studio replay simulates external HTTP responses. The real n8n versus Worker execution evidence below is a separate check. A passing replay does not mean that your customer systems were contacted or that every n8n workflow is supported.
+
+Your own supported workflow can be purchased for $199 once, or as part of six scenarios for $499 once. These public example files can be inspected and run directly under the repository licence without buying a conversion. Cloud hosting and external API costs remain your responsibility.
 
 ## Run a comparison
 

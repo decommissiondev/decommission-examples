@@ -25,7 +25,20 @@ Supported mappings include literal values, objects, arrays, available module-pat
 
 The generated runtime has documented optional resilience features; these do not mean equivalent Make modules are accepted. See the example deployment guide. Validate the exact blueprint with Studio before planning migration.
 
-## Verification boundaries
+## n8n support, live in Studio
+
+The n8n release was verified on 25 November 2026. See [three executable examples](../examples/n8n-live) and their generated TypeScript Workers.
+
+| Node | Versions | Supported configuration |
+| --- | --- | --- |
+| n8n-nodes-base.webhook | 2, 2.2 | POST, last node response, first JSON item |
+| n8n-nodes-base.httpRequest | 4.2, 4.5 | One GET or POST request, literal public HTTPS URL, explicit JSON response, redirects disabled |
+
+The supported workflow is one Webhook connected to one HTTP Request. POST can forward the whole `$json.body` object. It does not support additional nodes, arbitrary expressions, imported credentials, schedules, retries or persistent state. Generated callers use POST `/` with `x-decommission-key`; configure `WEBHOOK_SECRET` in your own environment. Upload the complete export to Studio to check all parameters.
+
+n8n replay runs the generated Worker with supplied HTTP fixtures and checks the supported contract. Separate native n8n 2.48.8 and Cloudflare workerd acceptance tests exercise real public HTTP services. Neither establishes equivalence for arbitrary customer workflows.
+
+## Make verification boundaries
 
 A signed replay report compares the generated Worker with an independent restricted reference interpreter using supplied mocks. It is not a recording of Make execution and contains no measured Make-versus-Worker benchmark. Test real systems in a customer-controlled environment before changing live traffic.
 
